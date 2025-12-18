@@ -13,7 +13,7 @@ def book_stay(guests_db, room_catalog, guest_id, room_type, nights):
     cleaning_fee = room_catalog[room_type]["cleaning_fee"]
     total_cost = (nights * room_price) + cleaning_fee
     if guests_db[guest_id]["balance"] < total_cost:
-        raise ValueError("insufficient funds")
+        raise ValueError("Insufficient funds")
     guests_db[guest_id]["balance"] = guests_db[guest_id]["balance"] - total_cost
     return float(total_cost)
 
